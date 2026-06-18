@@ -1,0 +1,761 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>解説サインのための共創ツールに関する研究</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="36141aac-4416-80ab-aa8a-f67af673b6d4" class="page serif"><header><div class="page-header-icon undefined"><span class="icon">🌷</span></div><h1 class="page-title" dir="auto"><strong>解説サインのための共創ツールに関する研究</strong></h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="36441aac-4416-80a3-8631-f23c095d5933" class=""><strong>福岡市植物園温室エリアを事例として</strong></h2></div><div style="display:contents" dir="ltr"><figure id="36441aac-4416-8021-8705-ef6a9a47bbb2" class="image" style="text-align:left"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/R0.png"><img style="width:720px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/R0.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="36441aac-4416-8013-8fea-e594c3800d3b" class="">本研究は、福岡市植物園の温室エリアに設置された解説サインを事例として、現状の課題を明らかにするとともに、より良い解説サインをデザインするために、共創デザインのあり方と具体的なツールについて探求するものです。</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80e9-9d49-c63ce02a28fc" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="36441aac-4416-80ca-912e-d921691b624f"/></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8060-b212-c5eb7cd2a992" class="">
+</p></div><div style="display:contents" dir="auto"><div id="36441aac-4416-801e-b7d6-f6a7746ca7c1" class="column-list"><div style="display:contents" dir="auto"><div id="36441aac-4416-80c6-a16b-ce7e78e61b53" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><h2 id="36441aac-4416-8069-bbe9-e19e9f046af3" class="">時間</h2></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80f9-8a5f-c525dac11089" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-80fb-9733-ee6c21e6e4d4" style="width:50%" class="column"><div style="display:contents" dir="auto"><h3 id="36441aac-4416-8063-b5df-effed6eb3273" class="">研究活動</h3></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8025-b362-e5ee25588f07" style="width:37.500000000000036%" class="column"><div style="display:contents" dir="auto"><h3 id="36441aac-4416-8097-92a1-feda4354239c" class="">説明</h3></div></div></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8021-91ca-e89bcf577caa" class="column-list"><div style="display:contents" dir="auto"><div id="36441aac-4416-8085-a28d-e3fff92d5eb9" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-8084-bcd7-d54ded8918a8" class="">2024.11</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8076-afaa-db726d93e0f0" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-803a-9d64-fd5d54618fe6" class="">GGJ2024</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8062-82e7-f42759762905" style="width:66.66666666666666%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-80fd-a38e-eac3c4690942" class="">実地調査、フォーカスグループ、およびKJ法を通じて、ユーザーからのフィードバックと課題を収集します</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-809f-8130-d4d2d6b2c454" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-804d-abae-c96dacc4f17f" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8049-ac2f-e0a29fdda96a" class="">2025.04</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80c8-b2e7-c9379ec38a92" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8049-955f-e3c828fc49e5" class="">文献調査</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8094-b67a-f3267da0bd02" style="width:66.6666666666667%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-809d-ad6a-ebb5557a92e6" class="">収集した課題に基づき、論文調査を通じて研究の方向性を検討します</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-802f-89f3-dbdb2f023d7f" class="column-list"><div style="display:contents" dir="auto"><div id="36441aac-4416-805d-939c-f03a1f6d8bbf" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-8010-8369-fd1531e9abe5" class="">2025.06</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80cf-8bcb-c0777f2a6c8b" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-80e8-bd71-c645f400bc59" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-8033-bd9d-c61ecb8ed111" class="">現状画像分析</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80c5-be12-f8be2571fb98" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-80d9-b330-f85a1932169e" style="width:66.6666666666667%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-80e8-bd36-d94e46592724" class="">収集したすべての標識画像をもとに、テーマごとにコーディング分析を行います。それによって問題の普遍性を確かめ、課題を絞り込んでいこう</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-807a-af43-c6778d09188a" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-8082-9d87-d4a4718b6930" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80fa-91d0-d92ef2a2a45d" class="">2025.08</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8040-8906-c7962d485fe0" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8090-8c83-ed0bb8a6fcfa" class="">専門家インタビュー</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80f6-9f93-e973f25a22e3" style="width:66.66666666666667%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80d0-9489-c215d24b8466" class="">可能な方向性について専門家と議論し、研究課題を確定します</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-804a-bc27-c056f6568cff" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-80c0-a501-d2b60f5d1735" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80c0-a74f-cc3f457bf1c1" class="">2025.09</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8076-b219-f24412af0812" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-804a-aa5c-eeb975ef661c" class="">GGJ2025</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8062-afec-ee816ed5cfe2" style="width:66.66666666666667%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-804b-b84a-e6cb9e586b68" class="">フォーカスグループ、アンケート調査、記憶力テスト等の手法を用い、本研究課題の必要性を検証いたします</p></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="38041aac-4416-806a-9ce5-c8d8677c7507"/></div><div style="display:contents" dir="auto"><div id="36441aac-4416-807a-b2de-f0a6d00cb483" class="column-list"><div style="display:contents" dir="auto"><div id="36441aac-4416-80e7-bc4f-d1e0f6fed9d8" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-80bb-b353-fb30a59a3fa0" class="">2025.10</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-80ab-859c-f618df12e729" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-80ad-9591-fa417c55ffc1" class="">学会発表</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8086-bc29-e956207be823" style="width:66.66666666666667%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-8028-948c-f88fa4a8355f" class="">ここまでの方法論を<mark class="highlight-yellow_background">「</mark><mark class="highlight-yellow_background"><strong><a href="https://www.jstage.jst.go.jp/article/designresearch/91/0/91_62/_article/-char/ja">フレームワーク</a></strong></mark><mark class="highlight-yellow_background">」</mark>としてまとめて</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-800d-9f1b-d96f568ebdc3" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-8006-8ff0-fc44e837bec3" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8019-9f6f-d4d28a3c6191" class="">2025.12</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80c1-89d4-d86b861f5182" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80bc-b4d9-c6f16d780d13" class="">ツール開発 1</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8048-8a5c-f5132c382ffe" style="width:66.66666666666667%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-802b-986b-c68466cf6ef2" class="">現状画像分析と専門家インタビューの手法を組み合わせ、複数人で標識のコーディング分析を行うためのWEBツール<mark class="highlight-yellow_background">「</mark><mark class="highlight-yellow_background"><strong><a href="https://pcerony.github.io/signage-annotator/">Signage Annotator</a></strong></mark><mark class="highlight-yellow_background">」</mark>を開発してまいります</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-802b-bdca-fa7cd6571a09" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-80ed-9c8a-f1a4b124ce0c" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80e8-84bd-db2e7616b0f0" class="">2026.01</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80f8-bbe3-ccf7b34bcb76" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-802c-bf25-de4b2a95824c" class="">ツール開発 2</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8008-ad07-f6f236a34b11" style="width:66.66666666666667%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-802d-aeb2-dc51b2c60dd1" class="">研究課題に向けた、視線計測用のツール<mark class="highlight-yellow_background">「</mark><mark class="highlight-yellow_background"><strong><a href="https://eyetracktool-fluxsyak.manus.space/">VisualAnalytics</a></strong></mark><mark class="highlight-yellow_background">」</mark>を開発いたします</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8047-9613-f0e6fa7d5189" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-8060-89c6-d17f37420082" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-803e-9423-ddf9ab240f2b" class="">2026.03</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-809d-a185-ca036cfd791c" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8068-aa02-cd5573033e19" class="">予備実験</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8096-8180-db8a84b9bf89" style="width:66.66666666666667%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8030-9203-fce63c238cbf" class="">実験室にて小規模な検証を行い、<mark class="highlight-yellow_background">「</mark><mark class="highlight-yellow_background"><strong><a href="https://eyetracktool-fluxsyak.manus.space/">VisualAnalytics</a></strong></mark><mark class="highlight-yellow_background">」</mark>および実験自体の実現可能性を確認いたします</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-806f-84d2-fb96033fa77c" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-808d-8771-f87fa5c55a6d" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80c8-882c-e8810a1d148b" class="">2026.04</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80cd-aea4-e26f6250f75b" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80c0-bbb2-f67817b5e0d9" class="">ツール開発 3</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80f9-bbb4-fe5d9def5a3e" style="width:66.66666666666666%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-806e-bc5a-d7753675142d" class="">予備実験での結果やフィードバックを踏まえ、ツールを<mark class="highlight-yellow_background">「</mark><mark class="highlight-yellow_background"><strong><a href="https://pcerony.github.io/eye-tracking-tool-3/">VisualAttention v3</a></strong></mark><mark class="highlight-yellow_background">」</mark>にアップデートしてまいります</p></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="38041aac-4416-806f-b191-e8c38bdcf7be"/></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80b2-93f4-e590f3361acc" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-80af-b528-f20a2c9bb724" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80b8-b3bc-d491b6067962" class="">2026.05</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-809c-8381-e2a30b1f1df8" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80f7-9f9b-fa9325ed2d4d" class="">prototype開発</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8032-81fe-d62c73b8c080" style="width:66.66666666666669%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8033-a80a-da2e72eb87e6" class=""><mark class="highlight-yellow_background">「</mark><mark class="highlight-yellow_background"><strong><a href="https://eyetracktool-fluxsyak.manus.space/">VisualAnalytics</a></strong></mark><mark class="highlight-yellow_background">」</mark>の技術に基づき、プロトタイプ<mark class="highlight-yellow_background">「</mark><mark class="highlight-yellow_background"><strong><a href="https://pcerony.github.io/SIGN_prototype/">Dynamic Signage</a></strong></mark><mark class="highlight-yellow_background">」</mark>を開発いたします</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8052-8803-f5b4214bf654" class="column-list"><div style="display:contents" dir="auto"><div id="36441aac-4416-80b1-a77f-f222a7abcffd" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-809e-8440-e6487a069aec" class="">2026.05</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8052-a9ad-fc9eddd2f80e" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-8092-92da-e391f96eec88" class=""><strong>本実験</strong></p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8064-8a43-d36170a412c4" style="width:66.66666666666667%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-80b1-9d71-f93abda74262" class="">植物園にて本実験を実施いたします。実験には<strong>A/Bテスト（</strong><mark class="highlight-yellow_background"><strong>「</strong></mark><mark class="highlight-yellow_background"><strong><a href="https://pcerony.github.io/eye-tracking-tool-3/">VisualAttention v3</a></strong></mark><mark class="highlight-yellow_background"><strong>」</strong></mark><strong>）</strong>および<strong>プロトタイプの試用（</strong><mark class="highlight-yellow_background"><strong>「</strong></mark><mark class="highlight-yellow_background"><strong><a href="https://pcerony.github.io/SIGN_prototype/">Dynamic Signage</a></strong></mark><mark class="highlight-yellow_background"><strong>」</strong></mark><strong>）</strong>フェーズを含めております</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8068-95c8-f8aae6eb5e1b" class="column-list"><div style="display:contents" dir="auto"><div id="36441aac-4416-8092-9fae-e27076683ec0" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-8083-9536-d58ee89c9f3a" class="">2026.06</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-80d7-8556-e602c43bbc77" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-802e-9ccb-c1a116c7987c" class="">Quick Data 分析</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8078-8d3f-d7dcdb56e911" style="width:66.6666666666667%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-80cf-b501-f2d734fd7ba6" class="">本実験におけるA/Bテストの結果を迅速に分析してまいります</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80f8-be14-f8f1b07e2d0d" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-801a-8af1-f5549f173bdd" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80ec-80a7-cf6026342948" class="">2026.06</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8056-832a-e5869cabef42" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-804e-aba6-c439b6993e30" class="">修士報告</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80d3-ba86-d44ae6c09113" style="width:66.66666666666669%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8060-afcd-d8d99c81f46a" class="">Quick Data 分析結果に基づき、博士課程出願用の修士報告書を速やかに作成いたします</p></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="38041aac-4416-809d-8a6e-fb02e966032f"/></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8075-b5ff-f7fb2a0111a9" class=""><em>Current progress</em></p></div><div style="display:contents" dir="auto"><div id="38041aac-4416-808a-9b6e-efec54ce59b5" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-8092-8381-df480518c254" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8053-892f-f2d0f3490854" class="">2026.08</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80dc-a369-d2fb0e345719" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80eb-81d5-e47d96ce366b" class="">Data 分析</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8064-b155-d3ce5df79b3c" style="width:66.66666666666667%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80e6-b622-e10f33357f7d" class="">本実験で得られたすべてのデータを詳細に分析してまいります</p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-807e-8da8-fb6dca35f563" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-805c-b0ad-d96b572951ba" style="width:12.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-80a2-89ba-d4943c538d02" class="">2026.10</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8091-bc7a-d054558c58e9" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8016-90bf-d38d7d83b83c" style="width:20.833333333333332%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8053-af1e-e78879f86ffe" class="">修士論文</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8091-a514-d0a270feea51" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-800c-bf2d-c4fc4e263c4f" style="width:66.66666666666667%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-806e-8d96-e7d5a95e504d" class="">修士論文の執筆でございます</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-808c-be41-fdd07abdbfa2" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="36441aac-4416-8040-b450-d0dc9cfb6052"/></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80d8-b59d-dfc9556a2a6a" class="">
+</p></div><div style="display:contents" dir="auto"><h2 id="36441aac-4416-808a-8d6f-c359e9509a90" class="">今までの成果</h2></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8057-a2a7-e4b9f5425b38" class="">ツールについて</p></div><div style="display:contents" dir="auto"><div id="38041aac-4416-809e-9dc6-f7f43d65efc9" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-8015-9370-ff18cab8510c" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80ca-9bdb-e7ad2ece79c9" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image.png"><img style="width:192px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80f3-867a-c6ef0f640216" class=""><strong><a href="https://pcerony.github.io/SIGN_prototype/">Dynamic Signage</a></strong><a href="https://pcerony.github.io/SIGN_prototype/"><br/></a><strong><a href="https://pcerony.github.io/SIGN_prototype/">2026 / prototype開発</a></strong><a href="https://pcerony.github.io/SIGN_prototype/"><br/>視線追跡技術を活用し、ユーザーの視線に応じて情報を展開する非接触型のインタラクティブな動的スマートサイネージを開発いたします。</a></p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8053-b8c4-e8d661eec9eb" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80bf-b8fe-d71f7d2f4ba2" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%201.png"><img style="width:192px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="36441aac-4416-80fe-809c-f74484526ca8" class=""><strong><a href="https://pcerony.github.io/eye-tracking-tool-3/">VisualAttention v3</a></strong><a href="https://pcerony.github.io/eye-tracking-tool-3/"><br/></a><strong><a href="https://pcerony.github.io/eye-tracking-tool-3/">2026 / ツール開発3</a></strong><a href="https://pcerony.github.io/eye-tracking-tool-3/"><br/>前回のバージョンをベースにプロセスを最適化しました。また、画面上の識別表示から、実物の紙媒体の識別データへとマッピングするように変更しています。</a></p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-801c-bac3-df32d571d36a" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-8061-8ade-ee752f1cd49b" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="36441aac-4416-80e3-84f8-fbd0ce389102" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/R2.png"><img style="width:192px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/R2.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="36441aac-4416-80e7-b719-d2daf6871fcb" class=""><strong><a href="https://eyetracktool-fluxsyak.manus.space/">Visual Analytics: アイトラッキングツール</a></strong><a href="https://eyetracktool-fluxsyak.manus.space/"><br/></a><strong><a href="https://eyetracktool-fluxsyak.manus.space/">2026 / ツール開発2</a></strong><a href="https://eyetracktool-fluxsyak.manus.space/"><br/>ウェブカメラを利用したアイトラッキングツール。ヒートマップを通じて、解説サインを見る際のユーザーの注意集中度や視線の動きを把握します。</a></p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-800d-8df9-c93e0152af5a" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="36441aac-4416-80ff-b451-f86fd5235edc" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/R1.png"><img style="width:192px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/R1.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="36441aac-4416-80a8-9afe-ef084389a093" class=""><strong><a href="https://pcerony.github.io/signage-annotator/">Signage Annotator: 画像コーディング・アノテーションツール</a></strong><a href="https://pcerony.github.io/signage-annotator/"><br/></a><strong><a href="https://pcerony.github.io/signage-annotator/">2025 / ツール開発1</a></strong><a href="https://pcerony.github.io/signage-annotator/"><br/>A/R/S解説デザイン原則に基づく、解説サイン画像の位置決め・コーディング・アノテーション・分析のための共創ツール。分析レポートを通じて各エリアの解説サインのデザイン上の特徴を提示します。</a></p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-807a-94b8-fe8e065e3c6e" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-80a0-9286-f641949ed370" style="width:31.25%" class="column"><div style="display:contents" dir="ltr"><figure id="36441aac-4416-805f-9ebc-d2c53727cc0f" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/R3.png"><img style="width:192px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/R3.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-801c-9336-f9cba84d4e19" style="width:68.75%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-803a-8429-ebed1d7f2bc6" class=""><strong><a href="https://www.jstage.jst.go.jp/article/designresearch/91/0/91_62/_article/-char/ja">参加型・システム型問題抽出フレームワーク</a></strong><a href="https://www.jstage.jst.go.jp/article/designresearch/91/0/91_62/_article/-char/ja"><br/></a><strong><a href="https://www.jstage.jst.go.jp/article/designresearch/91/0/91_62/_article/-char/ja">2025 / 学会発表</a></strong><a href="https://www.jstage.jst.go.jp/article/designresearch/91/0/91_62/_article/-char/ja"><br/>芸術工学会2025年度秋季大会にて口頭発表。共創デザインを適用する前の共創課題抽出フレームワークについて紹介。</a></p></div></div></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-80d6-af6e-dfe4fbe75f3b" class="column-list"><div style="display:contents" dir="auto"><div id="36441aac-4416-8089-9660-d18831acb73c" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-803b-b818-ed3132be1d48" class="">
+</p></div></div></div><div style="display:contents" dir="auto"><div id="36441aac-4416-8047-9161-e7ee907221b4" style="width:50%" class="column"><div style="display:contents" dir="auto"><p id="36441aac-4416-80b9-9c99-f7c73fec5f4f" class="">
+</p></div></div></div></div></div><div style="display:contents" dir="auto"><hr id="38041aac-4416-80e5-8964-f3cd7b68e02e"/></div><div style="display:contents" dir="auto"><p id="38041aac-4416-808a-a011-f7c873ff23f0" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="38041aac-4416-80eb-9555-ebad2cbfb421" class="">本実験（A/Bテストのパート）</h1></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8043-9e3d-e65013907ffb" class="">視線追跡技術を用いて、植物園の解説サインに対する注意分布を把握する実験。</p></div><div style="display:contents" dir="ltr"><figure id="38041aac-4416-8049-89dc-df39fad2d101" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/%E7%94%BB%E6%9D%BF_2.png"><img style="width:528px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/%E7%94%BB%E6%9D%BF_2.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="38041aac-4416-8009-8fdf-e4b8b7c8f7cc" class="">1. 実験背景</h2></div><div style="display:contents" dir="auto"><p id="38041aac-4416-803d-8dda-c4db19da4316" class="">植物園の解説サインは、来園者が植物に関する知識や場所の情報を得るための重要な媒体です。しかし、先行研究および現地調査では、この種のサインには「読まれる範囲が限られること」と「情報が記憶に残りにくいこと」という課題があると指摘されています。その要因はレイアウトだけでなく、サインが興味を喚起できるか、来園者の経験と結び付けられるか、読解負荷を下げられるかにも関係します。本研究では、福岡市植物園の温室エリアを対象に、共創デザインと視線追跡を組み合わせ、改善した解説サインが視覚的注意と文字領域の読解カバレッジを高めるかを検証します。</p></div><div style="display:contents" dir="auto"><h2 id="38041aac-4416-80a7-b653-f40a84d625a0" class="">2. 実験目的</h2></div><div style="display:contents" dir="auto"><p id="38041aac-4416-804e-a9b1-dcda12e3d172" class="">本実験は、参加者が印刷された解説サインを見る際の視線分布を客観的に記録し、対照版サインと A/R/S 原則に基づいて改善した実験版サインの間で、注意喚起、読解カバレッジ、重点領域への滞留にどのような差があるかを比較することを目的とします。ここでいう「読了率」は、参加者が主観的に全文を読み終えたことを意味するものではありません。ヒートマップと意味的 AOI に基づいて算出した文字領域のカバレッジ指標であり、どの文字領域が実際に視線で覆われたかを示す指標です。</p></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8037-978e-c2ec6bc7e8e1" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-808b-a785-f5c5ecdfd2d7" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80c1-9a83-c45f24ffec00" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/%E7%94%BB%E6%9D%BF_3.png"><img style="width:336px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/%E7%94%BB%E6%9D%BF_3.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8091-961c-dfd7724464aa" class="">design_A</p></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80c0-9c32-fd5bc3bb3568" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80fd-807b-f4da339cfbfc" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/%E7%94%BB%E6%9D%BF_2%201.png"><img style="width:336px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/%E7%94%BB%E6%9D%BF_2%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8007-931d-e11d1eb67c46" class="">design_B</p></div></div></div></div></div><div style="display:contents" dir="auto"><h2 id="38041aac-4416-80ac-87ac-fd8635db0012" class="">3. 理論とデザイン原則</h2></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8016-8a22-f098ff3c2fb9" class="">実験刺激は、A/R/S の三つの解説サインデザイン原則に基づいて改善されました。</p></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8016-8169-f06ed89327be" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-8012-b4f0-f145292a4f9f" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="auto"><ul id="38041aac-4416-8069-a4d3-d2fe2c527cdc" class="bulleted-list"><li style="list-style-type:disc"><strong>A: Inspirational Atmosphere</strong>：問いかけ、物語的な語り口、状況提示によって初期興味を喚起する。</li></ul></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80ee-aa95-eb2bb9262839" style="width:33.333333333333336%" class="column"><div style="display:contents" dir="auto"><ul id="38041aac-4416-8025-b7ee-eee305df280d" class="bulleted-list"><li style="list-style-type:disc"><strong>R: Audience Relevance</strong>：植物の特徴を来園者の感覚経験、生活経験、感情経験と結び付ける。</li></ul></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8051-8ed9-fc9c4d9929ef" style="width:33.33333333333333%" class="column"><div style="display:contents" dir="auto"><ul id="38041aac-4416-8085-92c8-c3143c744180" class="bulleted-list"><li style="list-style-type:disc"><strong>S: Structural Clarity</strong>：明確な情報階層、図文関係、レイアウト構造によって認知負荷を下げる。</li></ul></div></div></div></div></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8066-a7a3-ea6b502e56ea" class="">正式な A/B テストの前に、研究では <code>Signage Annotator</code> を用いて温室エリアの既存サイン 70 点を基線診断し、A/R に関するデザイン原則が既存サインにおいて十分に反映されていないことを確認しました。</p></div><div style="display:contents" dir="auto"><h2 id="38041aac-4416-8062-935e-fea7ea95da13" class="">4. 参加者と実験場所</h2></div><div style="display:contents" dir="auto"><div id="38041aac-4416-808a-89cf-f9b8fae01538" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-804d-8141-c7582a409ddf" style="width:37.5%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-8098-a1b8-d99a0762be8e" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260522_152215.jpg"><img style="width:288px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260522_152215.jpg"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8078-a9c7-c0c6463fa2eb" style="width:62.5%" class="column"><div style="display:contents" dir="auto"><p id="38041aac-4416-8046-9da6-ff40dc4332c1" class="">実験は 2025 年 5 月から 6 月にかけて、福岡市植物園の温室エリアで実施しました。</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8071-a00e-cdf3c9e13fbb" class="">参加者は現地で募集した実際の来園者 15 名で、年齢は 20 歳から 80 歳でした。実験は被験者内比較デザインを採用し、参加者は自然な見学状況の中で、異なるバージョンの印刷解説サインを閲覧しました。</p></div></div></div></div></div><div style="display:contents" dir="auto"><h2 id="38041aac-4416-8098-98d1-d0bfb899b303" class="">5. 使用ツール</h2></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80ab-a482-cc0c6338388d" class="">本実験では、データ収集と分析に <code>SIGN Visual Attention v3</code> を使用します。</p></div><div style="display:contents" dir="ltr"><figure id="38041aac-4416-8075-8753-f871429b4a31"><a href="https://pcerony.github.io/eye-tracking-tool-3/" class="bookmark source"><div class="bookmark-info"><div class="bookmark-text"><div class="bookmark-title">SIGN Visual Attention v3 · 基于浏览器的实时眼动追踪系统</div><div class="bookmark-description">SIGN Visual Attention v3 是面向标识视觉注意力研究的浏览器眼动追踪与分析工具。</div></div><div class="bookmark-href"><img src="https://pcerony.github.io/eye-tracking-tool-3/logo.png" class="icon bookmark-icon"/>https://pcerony.github.io/eye-tracking-tool-3/</div></div></a></figure></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8092-9bf8-c5472b5ec101" class="">このツールはブラウザ上で動作し、通常のカメラと WebGazer.js によって視線位置を推定し、その視線データを印刷サイン上の座標に対応付けます。ヒートマップ、視線軌跡図、時間範囲の指定、手動座標補正、データアーカイブ、学術図としての書き出しに対応しています。</p></div><div style="display:contents" dir="auto"><h2 id="38041aac-4416-803f-a55b-e26c354244a5" class="">6. 参加者の作業</h2></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80bb-a0ce-e79ce80d02f8" class="">参加者は実験者の指示に従い、まずカメラと視線のキャリブレーションを行います。</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-804e-8100-f6456adbc8f0" class="">その後、印刷された解説サインを見ます。</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80e1-8d26-fa95c3bc4845" class="">観察中、参加者は自然にサインを読んだり見たりするだけで、パソコンを操作する必要はありません。画面は主に実験者が確認と記録のために使用します。</p></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80c0-a90a-d9a98b9f21c4" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-80d9-9689-c08f727ab682" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-805b-ac75-f82b2020cfc0" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/VideoPro_20260523_164401_-_frame_at_0m0s.jpg"><img style="width:704px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/VideoPro_20260523_164401_-_frame_at_0m0s.jpg"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8037-afab-e98751563cf7" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-8086-be0c-e6e28d72d5a1" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/VideoPro_20260523_164410_-_frame_at_0m0s.jpg"><img style="width:704px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/VideoPro_20260523_164410_-_frame_at_0m0s.jpg"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><h2 id="38041aac-4416-807a-8669-cb962a93e89c" class="">7. 実験手順</h2></div><div style="display:contents" dir="auto"><ol type="1" id="38041aac-4416-80b2-afc6-cec24cbe9f72" class="numbered-list" start="1"><li>実験者が参加者名または参加者番号を入力します。</li></ol></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80a7-8107-f93c087e6066" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-80d0-b436-d60fb8a80a0f" style="width:37.5%" class="column"><div style="display:contents" dir="ltr"><table id="38041aac-4416-8001-964a-c1a1823a4246" class="simple-table"><tbody><div style="display:contents" dir="ltr"><tr id="38041aac-4416-80e4-8ad6-d86586fb3bc4"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P01</td><td id="_|qp" class="" style="width:103.66667175292969px">50-60</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-8010-ad61-e712006d86b2"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P02</td><td id="_|qp" class="" style="width:103.66667175292969px">20-30</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-80de-a82c-e70c8ac8a139"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P03</td><td id="_|qp" class="" style="width:103.66667175292969px">20-30</td><td id="L`lB" class="" style="width:81.66667175292969px">男性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-804e-9336-e58877c47d3c"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P04</td><td id="_|qp" class="" style="width:103.66667175292969px">30-40</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-803c-a943-fa6261518591"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P05</td><td id="_|qp" class="" style="width:103.66667175292969px">40-50</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-80fb-861c-def0b0bb98b0"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P06</td><td id="_|qp" class="" style="width:103.66667175292969px">40-50</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-8015-a014-eaf714efb024"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P07</td><td id="_|qp" class="" style="width:103.66667175292969px">40-50</td><td id="L`lB" class="" style="width:81.66667175292969px">男性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-80fe-aab9-d659a51e141f"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P08</td><td id="_|qp" class="" style="width:103.66667175292969px">20-30</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-80dc-bf25-c574ffece155"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P09</td><td id="_|qp" class="" style="width:103.66667175292969px">60-70</td><td id="L`lB" class="" style="width:81.66667175292969px">男性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-80cf-95aa-f56dfac11ea6"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P10</td><td id="_|qp" class="" style="width:103.66667175292969px">50-60</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-80c6-9902-ee19f1654ad1"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P11</td><td id="_|qp" class="" style="width:103.66667175292969px">20-30</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-80de-b8ed-f9580d1f37b4"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P12</td><td id="_|qp" class="" style="width:103.66667175292969px">20-30</td><td id="L`lB" class="" style="width:81.66667175292969px">男性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-8078-be49-ceba9385eeeb"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P13</td><td id="_|qp" class="" style="width:103.66667175292969px">20-30</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-801d-84e1-c823aa3a7654"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P14</td><td id="_|qp" class="" style="width:103.66667175292969px">20-30</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div><div style="display:contents" dir="ltr"><tr id="38041aac-4416-80a0-b53f-c3c008819e6a"><td id="t&gt;HS" class="" style="width:46.66667175292969px">P15</td><td id="_|qp" class="" style="width:103.66667175292969px">20-30</td><td id="L`lB" class="" style="width:81.66667175292969px">女性</td></tr></div></tbody></table></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80e0-88a4-d6e844b80088" style="width:62.5%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-8097-88f5-e60257e24801" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%202.png"><img style="width:384px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%202.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><ol type="1" id="38041aac-4416-8098-bce9-de2a72415923" class="numbered-list" start="2"><li>視線追跡に使用するカメラを選択し、プレビューで目の位置、明るさ、映像の安定性を確認します。</li></ol></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80ba-afff-ef2cef2e03cb" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-8051-aca8-e453aee32b41" style="width:43.75%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-802b-8087-e572da2bc771" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260615_194849.jpg"><img style="width:336px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260615_194849.jpg"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8061-aa7e-f1816cb41d1a" style="width:56.25%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80e7-a9a2-e0fbe58cdd0f" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%203.png"><img style="width:288px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%203.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><ol type="1" id="38041aac-4416-801e-bbaa-c58917663713" class="numbered-list" start="1"><li>参加者は印刷されたキャリブレーション用紙上の 9 点を順番に注視します。各点について、実験者が 3 回確認します。</li></ol></div><div style="display:contents" dir="auto"><div id="38041aac-4416-803c-a73b-c9cd25d371c0" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-806e-aa79-f49c33451ce4" style="width:43.75%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80d5-8ed1-c90142fa2ecc" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260615_194915.jpg"><img style="width:4032px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260615_194915.jpg"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-806d-8415-d7b7b818b556" style="width:56.25%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80cb-9568-e63a39fcbf17" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%204.png"><img style="width:288px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%204.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><ol type="1" id="38041aac-4416-80ce-8d23-ff9bf73d7e03" class="numbered-list" start="1"><li>キャリブレーション完了後、実験者は対照版または実験版のサイン画像を選択します。</li></ol></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80d5-ad4d-c98d5da9bb1f" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-80f7-bb77-ea71cec37d61" style="width:43.75%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-804c-b072-d5ee4f4f1bcf" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260615_194946.jpg"><img style="width:4032px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260615_194946.jpg"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="38041aac-4416-8063-bc32-d46d4ab67afa" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260615_195011.jpg"><img style="width:4032px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/20260615_195011.jpg"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-80f6-a19b-d5fd31a68304" style="width:56.25%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-8081-abee-f1da59c1ebe4" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%205.png"><img style="width:336px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%205.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><ol type="1" id="38041aac-4416-80fc-b39c-fefb4def5547" class="numbered-list" start="1"><li>参加者は対応する印刷解説サインを見ます。システムは視線推定データを記録します。</li></ol></div><div style="display:contents" dir="ltr"><figure id="38041aac-4416-804f-a960-c1e5cede0eef" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%206.png"><img style="width:672px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%206.png"/></a></figure></div><div style="display:contents" dir="auto"><ol type="1" id="38041aac-4416-8094-a51b-ec69c6554742" class="numbered-list" start="1"><li>各観察が終了したら、実験者が追跡を停止し、記録を保存します。</li></ol></div><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80ac-b745-dd0fd2217827" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%207.png"><img style="width:703.9921875px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%207.png"/></a></figure></div><div style="display:contents" dir="auto"><ol type="1" id="38041aac-4416-80ed-99e8-c345085c1b55" class="numbered-list" start="1"><li>実験者はレポート画面でヒートマップと視線軌跡図を確認し、意味的 AOI に基づいて文字領域のカバレッジと領域滞留指標を算出します。</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="38041aac-4416-8018-a8fc-fbb3e06ec942" class="numbered-list" start="2"><li>実験者は完全なアーカイブ、CSV データ、学術図形式の画像を書き出し、後続の統計分析および論文図表作成に使用します。</li></ol></div><div style="display:contents" dir="auto"><h2 id="38041aac-4416-80a1-b931-f34dd8006c09" class="">8. 記録されるデータ</h2></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8018-bef0-dc8b1417ee6a" class="">システムは主に、視線推定点、追跡時間、印刷サイン上の正規化座標、有効な印刷領域内にあるかどうか、閲覧した画像名、参加者名または番号、実験時刻を記録します。</p></div><div style="display:contents" dir="auto"><div id="38041aac-4416-8007-9ae9-e1708990fd2e" class="column-list"><div style="display:contents" dir="auto"><div id="38041aac-4416-8025-93e4-e338ba50b648" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80f3-b2d9-f2a04e825f44" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%208.png"><img style="width:703.9791870117188px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%208.png"/></a></figure></div></div></div><div style="display:contents" dir="auto"><div id="38041aac-4416-806d-94a7-fa614504402f" style="width:50%" class="column"><div style="display:contents" dir="ltr"><figure id="38041aac-4416-8095-8be2-d58c739540dc" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%209.png"><img style="width:336px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%209.png"/></a></figure></div></div></div></div></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8060-81de-d3586551d2e5" class="">カメラ映像や視線データは自動的に外部へ送信されません。データは基本的にブラウザ内で処理され、書き出し後は実験者が保存します。</p></div><div style="display:contents" dir="auto"><h2 id="38041aac-4416-8014-8875-f58c83803bcd" class="">9. 分析指標</h2></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80be-8f32-d453f428c226" class="">本実験では、主に以下の指標を分析します。</p></div><div style="display:contents" dir="auto"><ul id="38041aac-4416-8007-91d8-f14a312bf1b2" class="bulleted-list"><li style="list-style-type:disc"><strong>サンプル数と閲覧時間</strong>：各追跡記録のデータ量と記録品質を確認する。</li></ul></div><div style="display:contents" dir="auto"><ul id="38041aac-4416-80c6-b2fa-fdf94d54f147" class="bulleted-list"><li style="list-style-type:disc"><strong>文字領域カバレッジ指標</strong>：ヒートマップと意味的 AOI に基づき、文字領域が視線で覆われた割合を推定する。</li></ul></div><div style="display:contents" dir="auto"><ul id="38041aac-4416-80be-aacb-cde943c071b0" class="bulleted-list"><li style="list-style-type:disc"><strong>重点領域への滞留</strong>：参加者が A/R/S 原則に対応する重要な内容領域に滞留したかを分析する。</li></ul></div><div style="display:contents" dir="auto"><ul id="38041aac-4416-8014-90a2-f7743eaa260b" class="bulleted-list"><li style="list-style-type:disc"><strong>最初の 10 秒間の注意配分</strong>：サインを見始めた直後に、参加者の注意が核心テキストや Audience Relevance 領域へ入るかを確認する。</li></ul></div><div style="display:contents" dir="auto"><ul id="38041aac-4416-80bf-b448-fa16937acdbf" class="bulleted-list"><li style="list-style-type:disc"><strong>視線軌跡とスキャンパス</strong>：読む順序、飛ばし読み、再注視、見落とされやすい領域を観察する。</li></ul></div><div style="display:contents" dir="auto"><p id="38041aac-4416-8055-b3e8-c7fedcf172b8" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="38041aac-4416-8003-a18e-cebfbca7d07c"/></div><div style="display:contents" dir="auto"><h1 id="38041aac-4416-8004-95a3-f104a8a69549" class="">Quick Data 分析</h1></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80e1-9634-e7fc76f19d06" class="">実験結果から、A/R/S 原則に基づいて改善したサインには明確な正の効果が確認されました。</p></div><div style="display:contents" dir="ltr"><figure id="38041aac-4416-80f0-a279-dcceb4e89fa6" class="image"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%2010.png"><img style="width:2470px" src="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/image%2010.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80c4-9cdb-e7cbf1542a95" class="">最初の 10 秒間における文字領域カバレッジ指標は、対照条件の <strong>38.6%</strong> から実験条件の <strong>45.3%</strong> へ上昇しました。特に <strong>Audience Relevance</strong> 領域の向上が顕著であり、10 秒以内の読解率は <strong>5.0%</strong> から <strong>21.4%</strong> へ、完全滞留時間の割合は <strong>8.5%</strong> から <strong>35.1%</strong> へ上昇し、全サンプルで同じ上昇傾向が確認されました。</p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80b0-81b4-cc36d50c460c" class="">この結果は、問いかけや修辞的な喚起だけでは安定した視線滞留を生み出しにくく、植物の特徴を来園者の生活経験と結び付ける <strong>R 原則</strong> が、注意を獲得し維持する中核的な要因である可能性を示しています。</p></div><div style="display:contents" dir="auto"><p id="38341aac-4416-80e9-920f-f2fd7690ad30" class="">
+</p></div><div style="display:contents" dir="auto"><p id="38341aac-4416-8085-9c18-f03c0f61e385" class="">クイックデータ分析の発表用スライド</p></div><div style="display:contents" dir="ltr"><figure id="38341aac-4416-8089-ab3e-d2b1599854a3"><div class="source"><a href="https://pcerony.github.io/co-creation-signage-slides/ppt/">https://pcerony.github.io/co-creation-signage-slides/ppt/</a></div></figure></div><div style="display:contents" dir="auto"><p id="38341aac-4416-807f-afd0-e1da67e2ea5e" class=""><a href="https://pcerony.github.io/co-creation-signage-slides/ppt/">https://pcerony.github.io/co-creation-signage-slides/ppt/</a></p></div><div style="display:contents" dir="auto"><p id="38041aac-4416-80af-856c-c7fc39c04dca" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="38041aac-4416-8060-9b53-ddba0c90c908"/></div><div style="display:contents" dir="auto"><h1 id="38041aac-4416-8070-87ca-f233f0d1b8cd" class="">修士報告</h1></div><div style="display:contents" dir="ltr"><figure id="38041aac-4416-8034-ab06-e95486450bd7"><div class="source"><a href="%E8%A7%A3%E8%AA%AC%E3%82%B5%E3%82%A4%E3%83%B3%E3%81%AE%E3%81%9F%E3%82%81%E3%81%AE%E5%85%B1%E5%89%B5%E3%83%84%E3%83%BC%E3%83%AB%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E7%A0%94%E7%A9%B6/%E4%BF%AE%E5%A3%AB%E6%8A%A5%E5%91%8Ab.pdf">attachment:1b5c843d-1870-4e89-a859-b6cc7e7b0f78:修士报告b.pdf</a></div></figure></div><div style="display:contents" dir="auto"><p id="38341aac-4416-8089-808f-cfb79f02adf3" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="38341aac-4416-804b-9f0d-d44b010b45d6"/></div><div style="display:contents" dir="auto"><p id="38341aac-4416-808e-9428-c16523717b35" class="">
+</p></div><div style="display:contents" dir="auto"><p id="38341aac-4416-8077-8342-f39d9f1d7009" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
